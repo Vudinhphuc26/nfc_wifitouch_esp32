@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        html { font-family: Helvetica; display: inline-block; margin: 0px auto; text-align: center;}
+        body { margin: 20px; padding: 20px;}
+        .form-container { max-width: 400px; margin: auto; padding: 20px; border: 1px solid #ddd; border-radius: 10px; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);}
+        .form-container input[type='text'], .form-container input[type='password'] { width: 100%; padding: 10px; margin: 8px 0; box-sizing: border-box; border: 1px solid #ccc; border-radius: 5px; }
+        .form-container input[type='submit'] { background-color: #4CAF50; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 16px;}
+        .form-container input[type='submit']:hover { background-color: #45a049; }
+        .hidden { display: none; }
+        .demo-box { background-color: #f0f8ff; padding: 15px; border-radius: 5px; margin: 10px 0; }
+    </style>
+    <script>
+        function togglePassword() {
+            var security = document.getElementsByName('security')[0].value;
+            var passwordField = document.getElementById('passwordField');
+            var demoResult = document.getElementById('demoResult');
+            
+            if (security === 'Open') {
+                passwordField.classList.add('hidden');
+                document.getElementsByName('password')[0].required = false;
+                demoResult.innerHTML = '<strong>QR Format:</strong> WIFI:S:[SSID];T:nopass;;';
+            } else {
+                passwordField.classList.remove('hidden');
+                document.getElementsByName('password')[0].required = true;
+                var format = security === 'WEP' ? 'WEP' : 'WPA';
+                demoResult.innerHTML = '<strong>QR Format:</strong> WIFI:S:[SSID];T:' + format + ';P:[PASSWORD];;';
+            }
+        }
+        
+        function simulateSubmit() {
+            var ssid = document.getElementsByName('ssid')[0].value;
+            var password = document.getElementsByName('password')[0].value;
+            var security = document.getElementsByName('security')[0].value;
+            
+            if (!ssid) {
+                alert('SSID is required!');
+                return false;
+            }
+            
+            if (security !== 'Open' && !password) {
+                alert('Password is required for ' + security + ' security!');
+                return false;
+            }
+            
+            var result = document.getElementById('submitResult');
+            result.innerHTML = 
+                '<div class="demo-box">' +
+                '<h3>Simulation Success!</h3>' +
+                '<p><strong>SSID:</strong> ' + ssid + '</p>' +
+                (security !== 'Open' ? '<p><strong>Password:</strong> ' + password + '</p>' : '') +
+                '<p><strong>Security:</strong> ' + security + '</p>' +
+                '<p><strong>Actions performed:</strong></p>' +
+                '<ul style="text-align: left;">' +
+                '<li>✓ Saved to ESP32 Preferences</li>' +
+                '<li>✓ Generated QR Code with format above</li>' +
+                '<li>✓ Called nfc_mode() to write NFC tag</li>' +
+                '<li>✓ Updated OLED display</li>' +
+                '</ul>' +
+                '</div>';
+            
+            return false; // Prevent actual form submission
+        }
+    </script>
+</head>
+<body>
+    <h1>Wi-Fi Touch Reset Mode - TEST INTERFACE</h1>
+    <p><em>This is a test version of the web interface. Use this to test the UI before uploading to ESP32.</em></p>
+    
+    <div class='form-container'>
+        <h2>Current Information:</h2>
+        <p><b>SSID:</b> Not Set</p>
+        <p><b>Password:</b> Not Set</p>
+        <p><b>Security:</b> WPA2</p>
+    </div>
+    
+    <div class='form-container'>
+        <h2>Update Wi-Fi</h2>
+        <form onsubmit="return simulateSubmit()">
+            SSID: <input type="text" name="ssid" placeholder="Enter SSID" required><br>
+            <div id="passwordField">Password: <input type="password" name="password" placeholder="Enter Password" required><br></div>
+            Security Type: <select name="security" onchange="togglePassword()" style="width: 100%; padding: 10px; margin: 8px 0; box-sizing: border-box; border: 1px solid #ccc; border-radius: 5px;">
+                <option value="Open">Open (No Password)</option>
+                <option value="WEP">WEP</option>
+                <option value="WPA">WPA/WPA2-Personal</option>
+                <option value="WPA2" selected>WPA2-Personal</option>
+                <option value="WPA3">WPA3-Personal</option>
+            </select><br>
+            <div id="demoResult" class="demo-box">
+                <strong>QR Format:</strong> WIFI:S:[SSID];T:WPA;P:[PASSWORD];;
+            </div>
+            <input type="submit" value="Save & Generate" style="background-color: #2196F3;">
+        </form>
+    </div>
+    
+    <div id="submitResult"></div>
+    
+    <div class='form-container' style="background-color: #fff3cd; border-color: #ffeaa7;">
+        <h3>Test Instructions:</h3>
+        <ol style="text-align: left;">
+            <li><strong>Test Security Dropdown:</strong> Change security type and see password field show/hide</li>
+            <li><strong>Test Open Network:</strong> Select "Open" and submit without password</li>
+            <li><strong>Test WPA2:</strong> Select "WPA2", enter SSID and password, then submit</li>
+            <li><strong>Test Validation:</strong> Try submitting empty fields to see validation</li>
+            <li><strong>Test QR Format:</strong> Notice how QR format changes based on security type</li>
+        </ol>
+    </div>
+    
+    <script>window.onload = function() { togglePassword(); }</script>
+</body>
+</html>
