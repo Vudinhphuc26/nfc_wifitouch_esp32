@@ -20,23 +20,16 @@
 ## Features
 
 ### Core Functionality
-- [x] **NFC Tag Emulation** - PN532 emulates NFC tag containing Wi-Fi credentials (WFA WSC)
-- [x] **QR Code Display** - Generate and display QR code on OLED
-- [x] **Web Interface** - Configure via web browser
-- [x] **Multiple Security Types** - Support 5 security types
-- [x] **Real-time Generation** - Automatically generate QR and NFC during configuration
-- [x] **Persistent Storage** - Save settings to flash memory
+- **NFC Tag Emulation** - PN532 emulates NFC tag containing Wi-Fi credentials (WFA WSC)
+- **QR Code Display** - Generate and display QR code on OLED
+- **Web Interface** - Configure via web browser
+- **Multiple Security Types** - Support 5 security types
+- **Real-time Generation** - Automatically generate QR and NFC during configuration
+- **Persistent Storage** - Save settings to flash memory
 
 ### User Experience  
-- [x] **Smart UI** - Show/hide password field automatically
-- [x] **Button Controls** - 2 control buttons: Mode and Reset
-- [x] **Visual Feedback** - OLED displays status
-- [x] **Mobile Responsive** - Web interface optimized for mobile
-- [x] **Professional Design** - Modern user interface
-
-### Security & Reliability
-- [x] **Input Validation** - Input data validation
-- [x] **Error Handling** - Comprehensive error handling
-- [x] **Button Debouncing** - Button debounce filtering
-- [x] **Memory Protection** - Buffer overflow protection
-- [x] **URL Decoding** - URL decoding for special characters
+- **Smart UI** - Show/hide password field automatically
+- **Button Controls** - 2 control buttons: Mode and Reset
+- **Visual Feedback** - OLED displays status
+- **Mobile Responsive** - Web interface optimized for mobile
+- **Professional Design** - Modern user interface
